@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Cat Dog Classifier</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🐶 Cat vs Dog Classifier 🐱</h1>
+
+<form action="/predict"
+      method="POST"
+      enctype="multipart/form-data">
+
+<input type="file"
+       name="image"
+       required>
+
+<br><br>
+
+<button type="submit">
+Predict
+</button>
+
+</form>
+
+{% if prediction %}
+
+<hr>
+
+<h2>Prediction : {{ prediction }}</h2>
+
+<h3>Confidence : {{ confidence }}%</h3>
+
+<img src="{{ url_for('static',
+filename='placeholder.png') }}"
+width="250">
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
