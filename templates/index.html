@@ -1,13 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Cat vs Dog Classifier</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet"
+        href="{{ url_for('static',filename='style.css') }}">
+
 </head>
 
 <body>
@@ -15,48 +22,97 @@
 <div class="container">
 
     <div class="logo">
+
         🐶🐱
+
     </div>
 
     <h1>Cat vs Dog Classifier</h1>
 
     <p class="subtitle">
-        Upload your image and let Artificial Intelligence identify whether it is a Cat or a Dog.
+
+        Upload your image and let Artificial Intelligence classify it.
+
     </p>
 
-    <form action="/predict" method="POST" enctype="multipart/form-data">
+    <form action="/predict"
+        method="POST"
+        enctype="multipart/form-data">
 
         <label class="upload-box">
 
-            <img id="preview" src="https://via.placeholder.com/250x220?text=Image+Preview">
+            <img id="preview"
+                src="https://via.placeholder.com/250x220?text=Image+Preview">
 
-            <span>📷 Click to Select Image</span>
+            <span>
+
+                📷 Click to Select Image
+
+            </span>
 
             <input
                 type="file"
                 name="image"
                 accept="image/*"
                 onchange="previewImage(event)"
-                required
-                hidden>
+                hidden
+                required>
 
         </label>
 
-        <button type="submit">
+        <button>
+
             🔍 Predict Image
+
         </button>
 
     </form>
 
     {% if prediction %}
 
-    <div class="result">
+    <div class="result-card">
 
-        <h2>Prediction</h2>
+        {% if prediction=="Cat" %}
 
-        <h3>{{ prediction }}</h3>
+        <div class="animal">
 
-        <p>Confidence : <strong>{{ confidence }}%</strong></p>
+            🐱
+
+        </div>
+
+        {% else %}
+
+        <div class="animal">
+
+            🐶
+
+        </div>
+
+        {% endif %}
+
+        <h2>
+
+            {{ prediction }}
+
+        </h2>
+
+        <div class="badge">
+
+            AI Prediction
+
+        </div>
+
+        <p>
+
+            Confidence
+
+        </p>
+
+        <h3>
+
+            {{ confidence }}%
+
+        </h3>
 
     </div>
 
@@ -68,13 +124,13 @@
 
 function previewImage(event){
 
-    const image=document.getElementById("preview");
-
-    image.src=URL.createObjectURL(event.target.files[0]);
+document.getElementById("preview").src=
+URL.createObjectURL(event.target.files[0]);
 
 }
 
 </script>
 
 </body>
+
 </html>
