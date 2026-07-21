@@ -1,53 +1,55 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat vs Dog Classifier</title>
 
-    <title>Cat Dog Classifier</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
 <div class="container">
 
-<h1>🐶 Cat vs Dog Classifier 🐱</h1>
+    <div class="logo">
+        🐶🐱
+    </div>
 
-<form action="/predict"
-      method="POST"
-      enctype="multipart/form-data">
+    <h1>Cat vs Dog Classifier</h1>
 
-<input type="file"
-       name="image"
-       required>
+    <p class="subtitle">
+        Upload your image and let Artificial Intelligence identify whether it is a Cat or a Dog.
+    </p>
 
-<br><br>
+    <form action="/predict" method="POST" enctype="multipart/form-data">
 
-<button type="submit">
-Predict
-</button>
+        <input type="file" name="image" required>
 
-</form>
+        <button type="submit">
+            🔍 Predict Image
+        </button>
 
-{% if prediction %}
+    </form>
 
-<hr>
+    {% if prediction %}
 
-<h2>Prediction : {{ prediction }}</h2>
+    <div class="result">
 
-<h3>Confidence : {{ confidence }}%</h3>
+        <h2>Prediction</h2>
 
-<img src="{{ url_for('static',
-filename='placeholder.png') }}"
-width="250">
+        <h3>{{ prediction }}</h3>
 
-{% endif %}
+        <p>Confidence : <strong>{{ confidence }}%</strong></p>
+
+    </div>
+
+    {% endif %}
 
 </div>
 
 </body>
-
 </html>
